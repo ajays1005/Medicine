@@ -1,10 +1,11 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import { addDoc, collection, getFirestore, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getDatabase, push, ref, serverTimestamp, set } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCfqOOHEuUaZ_Lx1zQJfczgzv7eJs8gszw",
     authDomain: "dental-7dbb6.firebaseapp.com",
     projectId: "dental-7dbb6",
+    databaseURL: "https://dental-7dbb6-default-rtdb.firebaseio.com",
     storageBucket: "dental-7dbb6.firebasestorage.app",
     messagingSenderId: "771179176224",
     appId: "1:771179176224:web:ec42729781b1b4413d7745",
@@ -12,7 +13,7 @@ const firebaseConfig = {
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
-const db = getFirestore(firebaseApp);
+const db = getDatabase(firebaseApp);
 
 document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('appointmentModal');
@@ -55,7 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
         submitButton.textContent = 'Saving appointment...';
 
         try {
-            await addDoc(collection(db, 'appointments'), {
+            const appointmentRef = push(ref(db, 'appointments'));
+            await set(appointmentRef, {
                 patientName: name.trim(),
                 phone: phone.trim(),
                 appointmentDate: date,

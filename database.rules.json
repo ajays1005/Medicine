@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "appointments": {
+      "$appointmentId": {
+        ".read": false,
+        ".write": "!data.exists() && newData.hasChildren(['patientName', 'phone', 'appointmentDate', 'appointmentTime', 'reason', 'doctor', 'consultationFee', 'status', 'createdAt']) && newData.child('patientName').isString() && newData.child('patientName').val().length > 0 && newData.child('patientName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length > 0 && newData.child('phone').val().length <= 30 && newData.child('appointmentDate').isString() && newData.child('appointmentTime').isString() && newData.child('reason').isString() && newData.child('reason').val().length <= 1000 && newData.child('doctor').val() == 'Dr. Akshat Lahoti' && newData.child('consultationFee').val() == 500 && newData.child('status').val() == 'pending' && newData.child('createdAt').isNumber()",
+        ".validate": "newData.hasChildren(['patientName', 'phone', 'appointmentDate', 'appointmentTime', 'reason', 'doctor', 'consultationFee', 'status', 'createdAt'])"
+      }
+    }
+  }
+}

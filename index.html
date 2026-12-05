@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashlok Dental Face & Jaw Surgery Centre | Indore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        📍 2335, E- Sudama Nagar, Service Road, E-Sector, Indore, M.P. 452009 | ⏰ 09:00 AM - 09:00 PM | 📞 +91 98260 XXXXX
+    </div>
+
+    <header>
+        <div class="brand">
+            <div class="logo-box"><i class="fa-solid fa-tooth"></i></div>
+            <div>
+                <h1>Yashlok Dental</h1>
+                <p>Face & Jaw Surgery Centre</p>
+            </div>
+        </div>
+        <button onclick="openModal()" class="btn-primary">Book Appointment</button>
+    </header>
+
+    <section class="hero">
+        <span>Premier Dental & Maxillofacial Practice</span>
+        <h2>Advanced Dental Care & <span>Jaw Surgery</span> Experts</h2>
+        <p>Expert dental treatments, corrective jaw surgery, facial trauma care, root canals, and smile makeovers by <strong>Dr. Akshat Lahoti (BDS, MDS)</strong>.</p>
+        <button onclick="openModal()" class="btn-primary" style="padding: 14px 28px; font-size: 16px;"><i class="fa-solid fa-calendar-plus" style="margin-right: 8px;"></i> Book Slot with Dr. Akshat Lahoti (₹500)</button>
+    </section>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+                <h3>Clinic Address</h3>
+                <p>2335, E- Sudama Nagar, Service Road, E-Sector, Indore, M.P. 452009</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+            <div>
+                <h3>Clinic Timings</h3>
+                <p>Monday – Sunday<br><strong>09:00 AM - 09:00 PM</strong></p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <div>
+                <h3>Doctor & Fee</h3>
+                <p>Dr. Akshat Lahoti (BDS, MDS)<br><strong>Consultation: ₹500 INR</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <section class="services">
+        <div class="services-title">
+            <h3>Our Treatments & Specialities</h3>
+            <p style="color: var(--slate-600); font-size: 14px; margin-top: 4px;">Comprehensive dental and maxillofacial care under one roof.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-item">
+                <i class="fa-solid fa-tooth"></i>
+                <h4>Jaw Surgery & Trauma</h4>
+                <p>Corrective jaw surgeries, facial trauma, and TMJ care.</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-syringe"></i>
+                <h4>Root Canal Treatment</h4>
+                <p>Painless rotary root canals with high precision instruments.</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-face-smile"></i>
+                <h4>Smile Makeover & Braces</h4>
+                <p>Aligners, teeth whitening, veneers, and aesthetic correction.</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-circle-plus"></i>
+                <h4>Dental Implants</h4>
+                <p>Permanent natural-looking tooth replacement options.</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-hand-holding-medical"></i>
+                <h4>Wisdom Teeth Extraction</h4>
+                <p>Safe and painless removal of impacted teeth.</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-shield-heart"></i>
+                <h4>Preventive Dentistry</h4>
+                <p>Scaling, polishing, and family oral health care.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Yashlok Dental Face & Jaw Surgery Centre. All rights reserved. • Sudama Nagar, Indore</p>
+    </footer>
+
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal()" class="close-btn">✕</button>
+            <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Book Appointment</h3>
+            <p style="font-size: 12px; color: var(--slate-600); margin-bottom: 20px;">Yashlok Dental • Dr. Akshat Lahoti (Fee: ₹500)</p>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label>Patient Full Name</label>
+                    <input type="text" id="pName" required class="form-control" placeholder="Enter your name">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="pPhone" required class="form-control" placeholder="Mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" id="pDate" required class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Select Time Slot</label>
+                    <select id="pTime" required class="form-control">
+                        <option value="">Choose Time Slot</option>
+                        <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                        <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+                        <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+                        <option value="07:00 PM - 09:00 PM">07:00 PM - 09:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dental Issue / Reason</label>
+                    <textarea id="pReason" rows="2" required class="form-control" placeholder="Describe pain or treatment needed..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Confirm Appointment (Pay ₹500 at Clinic)</button>
+            </form>
+            <div id="appointmentSuccess" class="success-msg"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

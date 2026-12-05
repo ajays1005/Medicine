@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /appointments/{appointmentId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'patientName',
+          'phone',
+          'appointmentDate',
+          'appointmentTime',
+          'reason',
+          'doctor',
+          'consultationFee',
+          'status',
+          'createdAt'
+        ])
+        && request.resource.data.patientName is string
+        && request.resource.data.patientName.size() > 0
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0
+        && request.resource.data.appointmentDate is string
+        && request.resource.data.appointmentTime is string
+        && request.resource.data.status == 'pending';
+
+      allow read, update, delete: if false;
+    }
+  }
+}
